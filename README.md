@@ -34,8 +34,8 @@ Under **Configure Habits → Data → Export Data for AI Analysis**, choose 30 d
 Requires **iOS 18+**, **Swift 6**, and **Xcode 16+**.
 
 ```sh
-git clone https://github.com/xiamaz/habits.git
-cd habits
+git clone https://github.com/xiamaz/gewohnheit.git
+cd gewohnheit
 open cbthabits.xcodeproj
 ```
 
