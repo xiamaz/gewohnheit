@@ -1,0 +1,80 @@
+name: cbthabits
+options:
+  bundleIdPrefix: com.max
+  deploymentTarget:
+    iOS: "18.0"
+  xcodeVersion: "16.0"
+
+targets:
+  cbthabits:
+    type: application
+    platform: iOS
+    sources:
+      - path: cbthabits
+        excludes:
+          - "**/*.entitlements"
+      - path: Shared
+    info:
+      path: cbthabits/Info.plist
+      properties:
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIBackgroundModes:
+          - remote-notification
+        CFBundleURLTypes:
+          - CFBundleURLName: com.max.cbthabits
+            CFBundleURLSchemes:
+              - cbthabits
+    entitlements:
+      path: cbthabits/cbthabits.entitlements
+      properties:
+        aps-environment: development
+        com.apple.developer.icloud-container-identifiers:
+          - iCloud.com.max.cbthabits
+        com.apple.developer.icloud-services:
+          - CloudKit
+        com.apple.security.application-groups:
+          - group.com.max.cbthabits
+    dependencies:
+      - target: cbthabitsWidget
+        embed: true
+    settings:
+      base:
+        DEVELOPMENT_TEAM: T3UD8QX5G4
+        PRODUCT_BUNDLE_IDENTIFIER: com.max.cbthabits
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_ENTITLEMENTS: cbthabits/cbthabits.entitlements
+
+  cbthabitsWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: cbthabitsWidget
+        excludes:
+          - "**/*.entitlements"
+      - path: Shared
+    info:
+      path: cbthabitsWidget/Info.plist
+      properties:
+        CFBundleDisplayName: CBT Habits
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: cbthabitsWidget/cbthabitsWidget.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.max.cbthabits
+    settings:
+      base:
+        DEVELOPMENT_TEAM: T3UD8QX5G4
+        PRODUCT_BUNDLE_IDENTIFIER: com.max.cbthabits.widget
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_ENTITLEMENTS: cbthabitsWidget/cbthabitsWidget.entitlements
+        SKIP_INSTALL: YES
