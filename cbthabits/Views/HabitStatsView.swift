@@ -37,17 +37,6 @@ struct HabitStatsView: View {
         calendar.range(of: .day, in: .month, for: displayedMonth)?.count ?? 30
     }
 
-    private var leadingEmptySlots: Int {
-        let weekday = calendar.component(.weekday, from: displayedMonth)
-        return (weekday - calendar.firstWeekday + 7) % 7
-    }
-
-    private var weekdaySymbols: [String] {
-        let symbols = calendar.veryShortWeekdaySymbols
-        let first = calendar.firstWeekday - 1
-        return Array(symbols[first...]) + Array(symbols[..<first])
-    }
-
     private var entriesByDay: [Int: HabitEntry] {
         var map: [Int: HabitEntry] = [:]
         for entry in habit.entries ?? [] {
@@ -181,13 +170,13 @@ struct HabitStatsView: View {
                     title: "Pleasure",
                     value: averagePleasure.map { String(format: "%.1f", $0) } ?? "—",
                     subtitle: "avg (1–5)",
-                    tint: .orange
+                    tint: .pleasureColor
                 )
                 SummaryTile(
                     title: "Mastery",
                     value: averageMastery.map { String(format: "%.1f", $0) } ?? "—",
                     subtitle: "avg (1–5)",
-                    tint: .accentColor
+                    tint: .masteryColor
                 )
             }
         }
@@ -207,25 +196,7 @@ struct HabitStatsView: View {
                 }
             }
 
-            let columns = Array(repeating: GridItem(.flexible(), spacing: 6), count: 7)
-
-            LazyVGrid(columns: columns, spacing: 8) {
-                ForEach(Array(weekdaySymbols.enumerated()), id: \.offset) { _, symbol in
-                    Text(symbol)
-                        .font(.caption2.weight(.semibold))
-                        .foregroundStyle(.secondary)
-                        .frame(maxWidth: .infinity)
-                }
-
-                ForEach(0..<leadingEmptySlots, id: \.self) { _ in
-                    Color.clear
-                        .frame(height: 36)
-                }
-
-                ForEach(1...daysInMonth, id: \.self) { day in
-                    dayCell(for: day)
-                }
-            }
+            MonthGrid(month: displayedMonth, dayCell: dayCell(for:))
         }
         .padding(16)
         .background(
@@ -278,7 +249,7 @@ struct HabitStatsView: View {
 
     private func dayForeground(isChecked: Bool, isFuture: Bool) -> Color {
         if isChecked {
-            return .white
+            return Color(.systemBackground)
         }
         if isFuture {
             return Color(.tertiaryLabel)
@@ -353,7 +324,7 @@ struct HabitStatsView: View {
                             .interpolationMethod(.catmullRom)
                             .foregroundStyle(
                                 LinearGradient(
-                                    colors: [Color.orange.opacity(0.28), Color.orange.opacity(0.02)],
+                                    colors: [Color.pleasureColor.opacity(0.28), Color.pleasureColor.opacity(0.02)],
                                     startPoint: .top,
                                     endPoint: .bottom
                                 )
@@ -371,7 +342,7 @@ struct HabitStatsView: View {
                             .interpolationMethod(.catmullRom)
                             .foregroundStyle(
                                 LinearGradient(
-                                    colors: [Color.accentColor.opacity(0.28), Color.accentColor.opacity(0.02)],
+                                    colors: [Color.masteryColor.opacity(0.28), Color.masteryColor.opacity(0.02)],
                                     startPoint: .top,
                                     endPoint: .bottom
                                 )
@@ -387,14 +358,15 @@ struct HabitStatsView: View {
                         )
                         .interpolationMethod(.catmullRom)
                         .lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round))
-                        .foregroundStyle(Color.orange)
+                        .foregroundStyle(Color.pleasureColor)
 
                         PointMark(
                             x: .value("Day", point.day),
                             y: .value("Rating", point.value)
                         )
                         .symbolSize(selectedDay == point.day ? 70 : 38)
-                        .foregroundStyle(Color.orange)
+                        .symbol(.diamond)
+                        .foregroundStyle(Color.pleasureColor)
                     }
 
                     ForEach(visibleMastery) { point in
@@ -405,14 +377,14 @@ struct HabitStatsView: View {
                         )
                         .interpolationMethod(.catmullRom)
                         .lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round))
-                        .foregroundStyle(Color.accentColor)
+                        .foregroundStyle(Color.masteryColor)
 
                         PointMark(
                             x: .value("Day", point.day),
                             y: .value("Rating", point.value)
                         )
                         .symbolSize(selectedDay == point.day ? 70 : 38)
-                        .foregroundStyle(Color.accentColor)
+                        .foregroundStyle(Color.masteryColor)
                     }
                 }
                 .chartXScale(domain: 1...daysInMonth)
@@ -444,8 +416,8 @@ struct HabitStatsView: View {
 
                 if chartMode == .both {
                     HStack(spacing: 16) {
-                        LegendDot(color: .orange, label: "Pleasure")
-                        LegendDot(color: .accentColor, label: "Mastery")
+                        LegendDot(color: .pleasureColor, label: "Pleasure", symbol: "diamond.fill")
+                        LegendDot(color: .masteryColor, label: "Mastery")
                     }
                     .padding(.top, 2)
                 }
@@ -492,11 +464,11 @@ struct HabitStatsView: View {
                             HStack(spacing: 6) {
                                 if let p = item.entry.pleasure {
                                     Text("P \(p)")
-                                        .foregroundStyle(.orange)
+                                        .foregroundStyle(Color.pleasureColor)
                                 }
                                 if let m = item.entry.mastery {
                                     Text("M \(m)")
-                                        .foregroundStyle(Color.accentColor)
+                                        .foregroundStyle(Color.masteryColor)
                                 }
                             }
                             .font(.caption.weight(.semibold).monospacedDigit())
@@ -591,11 +563,13 @@ private struct SummaryTile: View {
 private struct LegendDot: View {
     let color: Color
     let label: String
+    var symbol = "circle.fill"
 
     var body: some View {
         HStack(spacing: 5) {
-            Circle()
-                .fill(color)
+            Image(systemName: symbol)
+                .resizable()
+                .foregroundStyle(color)
                 .frame(width: 8, height: 8)
             Text(label)
                 .font(.caption)

@@ -172,6 +172,7 @@ private struct WidgetHabitRow: View {
                         Image(systemName: item.isCompleted ? "checkmark.circle.fill" : "circle")
                             .font(.body)
                             .foregroundStyle(item.isCompleted ? Color.accentColor : Color.secondary)
+                            .widgetAccentable(item.isCompleted)
 
                         Text(item.name)
                             .font(.subheadline)
@@ -187,6 +188,7 @@ private struct WidgetHabitRow: View {
                     Image(systemName: item.isCompleted ? "checkmark.circle.fill" : "circle")
                         .font(.body)
                         .foregroundStyle(item.isCompleted ? Color.accentColor : Color.secondary)
+                        .widgetAccentable(item.isCompleted)
                 }
                 .buttonStyle(.plain)
 
@@ -203,14 +205,14 @@ private struct WidgetHabitRow: View {
                         if showRatings, item.isCompleted, (item.pleasure != nil || item.mastery != nil) {
                             HStack(spacing: 4) {
                                 if let p = item.pleasure {
-                                    Text("P\(p)")
+                                    Text("P\(p)").foregroundStyle(Color.pleasureColor)
                                 }
                                 if let m = item.mastery {
-                                    Text("M\(m)")
+                                    Text("M\(m)").foregroundStyle(Color.masteryColor)
                                 }
                             }
                             .font(.caption2.weight(.semibold).monospacedDigit())
-                            .foregroundStyle(Color.accentColor)
+                            .widgetAccentable()
                         }
                     }
                 }

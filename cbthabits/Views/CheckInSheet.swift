@@ -122,7 +122,7 @@ private struct RatingRow: View {
                                 Circle()
                                     .fill(isSelected ? Color.accentColor : Color.secondary.opacity(0.14))
                             )
-                            .foregroundStyle(isSelected ? .white : .primary)
+                            .foregroundStyle(isSelected ? Color(.systemBackground) : Color.primary)
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("\(title) \(value) out of 5")

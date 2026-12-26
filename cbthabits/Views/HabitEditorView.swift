@@ -106,6 +106,7 @@ struct HabitEditorView: View {
                     }
                 }
             }
+            .tint(.accentColor)
             .navigationTitle(habit == nil ? "New Habit" : "Edit Habit")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

@@ -88,7 +88,7 @@ struct HabitConfigView: View {
                                     } label: {
                                         Label("Restore", systemImage: "arrow.uturn.backward")
                                     }
-                                    .tint(.blue)
+                                    .tint(.accentColor)
                                 }
                             }
                         }

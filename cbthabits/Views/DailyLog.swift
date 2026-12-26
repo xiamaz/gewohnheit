@@ -179,8 +179,8 @@ private struct HabitRow: View {
         } else if let entry {
             if entry.hasRatings {
                 HStack(spacing: 6) {
-                    if let p = entry.pleasure { badge("P \(p)") }
-                    if let m = entry.mastery { badge("M \(m)") }
+                    if let p = entry.pleasure { badge("P \(p)", color: .pleasureColor) }
+                    if let m = entry.mastery { badge("M \(m)", color: .masteryColor) }
                 }
             } else if habit.trackPleasureMastery {
                 badge("Add P/M", color: .secondary)
@@ -188,7 +188,7 @@ private struct HabitRow: View {
         }
     }
 
-    private func badge(_ label: String, color: Color = .accentColor) -> some View {
+    private func badge(_ label: String, color: Color) -> some View {
         Text(label)
             .font(.caption.weight(.semibold).monospacedDigit())
             .foregroundStyle(color)

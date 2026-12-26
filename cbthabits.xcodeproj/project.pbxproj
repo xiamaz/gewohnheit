@@ -19,6 +19,7 @@
 		4D5158DF40D399484E2B675A /* HabitCheckIns.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44E2934D22C7DB8C25392590 /* HabitCheckIns.swift */; };
 		4FCB0E39C2BEE46514D3930E /* DataExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4987EF85374BA8F5F8DA5C38 /* DataExporter.swift */; };
 		54058EDD7A2B796E29A2B243 /* cbthabitsWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 610039D88645292A50E87E68 /* cbthabitsWidgetBundle.swift */; };
+		56A49CB243378870355F7710 /* MonthGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = F64539F47D9C39994DC34D3B /* MonthGrid.swift */; };
 		5C0C2E94E6D2028ACFD2B506 /* HabitEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0211647CCC587F0A00CF9D2 /* HabitEditorView.swift */; };
 		667CCDF597171FF9C76D7205 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A290054B63991DF76D06271A /* Assets.xcassets */; };
 		7189A5E8C5BD7E6E1097BF4F /* HabitStatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF892B40294D275A28A59E0E /* HabitStatsView.swift */; };
@@ -27,10 +28,12 @@
 		7AACC6D719C7A14550A3B617 /* HabitCheckIns.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44E2934D22C7DB8C25392590 /* HabitCheckIns.swift */; };
 		7C7A2F2BDAE23C374BCDAA94 /* SharedModelContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB06AC772AF82C1A4FA6A01 /* SharedModelContainer.swift */; };
 		833D8410DAAD9DE51AB547F0 /* ExportDataSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 427073C5ACF9A59EF436B354 /* ExportDataSheet.swift */; };
+		9740110E2AB373C4145F0266 /* Brand.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EB9E5B165E7E13CDF875E9EA /* Brand.xcassets */; };
 		A6147938353CD91ABC306AE8 /* EmotionStatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0685A120C5FE24AF7FA7B360 /* EmotionStatsView.swift */; };
 		AAD31107F23DFA7785793F20 /* AppConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B595BC824F425C833FF0118 /* AppConstants.swift */; };
 		AB17D86052D9FE38088E388B /* ToggleHabitIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 654824F89FE496F226D70AF6 /* ToggleHabitIntent.swift */; };
 		BA8BA635FFF9BB03E323A23E /* EmotionEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17466CBD2B54A7690D13D056 /* EmotionEntry.swift */; };
+		BB46EFC745263DDDD875712C /* BrandColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37EF02E46D6E3B3DCDA5C63C /* BrandColors.swift */; };
 		BBBF8CE8E8CE7F529BA442CA /* ReminderManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82FFED7E0F9CD64C4D72C505 /* ReminderManager.swift */; };
 		C1F058A632F803FA84AFE767 /* DaySelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B5AEF871E6C8A5397F48E0C /* DaySelection.swift */; };
 		C1FF0147485A670EF3F45DE9 /* HabitsWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = F64AF26BE6D12BC2594A2863 /* HabitsWidget.swift */; };
@@ -41,7 +44,9 @@
 		E2B5CDC2F3D245D19A9350AF /* AppConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B595BC824F425C833FF0118 /* AppConstants.swift */; };
 		E5416AA5FA28CC7EF21D14A7 /* cbthabitsWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1FD945318830BFF0B7EA46C5 /* cbthabitsWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		ED87B723DBAC7711B188FEF8 /* HabitEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FD3EB1EE4C4409DC5537273 /* HabitEntry.swift */; };
+		F7CA8EB2333D8BEF5B86AC4C /* BrandColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37EF02E46D6E3B3DCDA5C63C /* BrandColors.swift */; };
 		FBA09022A43C89707849BCCB /* ReminderManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82FFED7E0F9CD64C4D72C505 /* ReminderManager.swift */; };
+		FF0CDC1C02E21A770E679AF3 /* Brand.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EB9E5B165E7E13CDF875E9EA /* Brand.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -78,6 +83,7 @@
 		2B5AEF871E6C8A5397F48E0C /* DaySelection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaySelection.swift; sourceTree = "<group>"; };
 		2F5C59E875822211A73D7ABC /* TrackingChanges.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackingChanges.swift; sourceTree = "<group>"; };
 		2FD3EB1EE4C4409DC5537273 /* HabitEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitEntry.swift; sourceTree = "<group>"; };
+		37EF02E46D6E3B3DCDA5C63C /* BrandColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandColors.swift; sourceTree = "<group>"; };
 		427073C5ACF9A59EF436B354 /* ExportDataSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportDataSheet.swift; sourceTree = "<group>"; };
 		44E2934D22C7DB8C25392590 /* HabitCheckIns.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitCheckIns.swift; sourceTree = "<group>"; };
 		4987EF85374BA8F5F8DA5C38 /* DataExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataExporter.swift; sourceTree = "<group>"; };
@@ -92,9 +98,11 @@
 		A290054B63991DF76D06271A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A7754D0840C13385F20AD72E /* HabitConfigView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitConfigView.swift; sourceTree = "<group>"; };
 		CB318516FB1751C451547297 /* CheckInSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckInSheet.swift; sourceTree = "<group>"; };
+		EB9E5B165E7E13CDF875E9EA /* Brand.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Brand.xcassets; sourceTree = "<group>"; };
 		EEB06AC772AF82C1A4FA6A01 /* SharedModelContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedModelContainer.swift; sourceTree = "<group>"; };
 		EF892B40294D275A28A59E0E /* HabitStatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitStatsView.swift; sourceTree = "<group>"; };
 		F0211647CCC587F0A00CF9D2 /* HabitEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitEditorView.swift; sourceTree = "<group>"; };
+		F64539F47D9C39994DC34D3B /* MonthGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthGrid.swift; sourceTree = "<group>"; };
 		F64AF26BE6D12BC2594A2863 /* HabitsWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitsWidget.swift; sourceTree = "<group>"; };
 		FBB7C4767B41F7730D96C401 /* DailyLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyLog.swift; sourceTree = "<group>"; };
 		FD29FD37D20FB519E06657DC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -113,6 +121,8 @@
 			isa = PBXGroup;
 			children = (
 				1B595BC824F425C833FF0118 /* AppConstants.swift */,
+				EB9E5B165E7E13CDF875E9EA /* Brand.xcassets */,
+				37EF02E46D6E3B3DCDA5C63C /* BrandColors.swift */,
 				9AECFCD89874CA4BBAD0F1DD /* DayKey.swift */,
 				EEB06AC772AF82C1A4FA6A01 /* SharedModelContainer.swift */,
 				09EAD385BCD4042E6DB2B91C /* Intents */,
@@ -165,6 +175,7 @@
 				A7754D0840C13385F20AD72E /* HabitConfigView.swift */,
 				F0211647CCC587F0A00CF9D2 /* HabitEditorView.swift */,
 				EF892B40294D275A28A59E0E /* HabitStatsView.swift */,
+				F64539F47D9C39994DC34D3B /* MonthGrid.swift */,
 				7D616D213C38AD3AC00A4CAB /* TodayView.swift */,
 			);
 			path = Views;
@@ -216,6 +227,7 @@
 			buildConfigurationList = 651C74180E50BAFE6A381833 /* Build configuration list for PBXNativeTarget "cbthabitsWidget" */;
 			buildPhases = (
 				1C02DAF220A06F0A079046A3 /* Sources */,
+				E713F8AE5D9B93D015FBC19E /* Resources */,
 			);
 			buildRules = (
 			);
@@ -291,6 +303,15 @@
 			buildActionMask = 2147483647;
 			files = (
 				667CCDF597171FF9C76D7205 /* Assets.xcassets in Resources */,
+				FF0CDC1C02E21A770E679AF3 /* Brand.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E713F8AE5D9B93D015FBC19E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9740110E2AB373C4145F0266 /* Brand.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -302,6 +323,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				AAD31107F23DFA7785793F20 /* AppConstants.swift in Sources */,
+				BB46EFC745263DDDD875712C /* BrandColors.swift in Sources */,
 				113DB1E313F6A620EF69FB07 /* CheckInSheet.swift in Sources */,
 				2ACC3C21AC41E388F20AA422 /* DailyLog.swift in Sources */,
 				4FCB0E39C2BEE46514D3930E /* DataExporter.swift in Sources */,
@@ -317,6 +339,7 @@
 				5C0C2E94E6D2028ACFD2B506 /* HabitEditorView.swift in Sources */,
 				4C1C6FDFDBE9A2BAE79547C0 /* HabitEntry.swift in Sources */,
 				7189A5E8C5BD7E6E1097BF4F /* HabitStatsView.swift in Sources */,
+				56A49CB243378870355F7710 /* MonthGrid.swift in Sources */,
 				BBBF8CE8E8CE7F529BA442CA /* ReminderManager.swift in Sources */,
 				E2116D565EBB6812A2AB28EE /* SharedModelContainer.swift in Sources */,
 				46FC129937CACE017186B4C7 /* TodayView.swift in Sources */,
@@ -331,6 +354,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				E2B5CDC2F3D245D19A9350AF /* AppConstants.swift in Sources */,
+				F7CA8EB2333D8BEF5B86AC4C /* BrandColors.swift in Sources */,
 				7755FE5CBB5541B10473611B /* DayKey.swift in Sources */,
 				CA1066D2AA80A2655E762D0B /* EmotionEntry.swift in Sources */,
 				3E12890DE4F504C219E8F093 /* Habit.swift in Sources */,
@@ -378,7 +402,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = cbthabits/cbthabits.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				DEVELOPMENT_TEAM = T3UD8QX5G4;
@@ -398,6 +421,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -473,7 +497,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = cbthabits/cbthabits.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				DEVELOPMENT_TEAM = T3UD8QX5G4;
@@ -493,6 +516,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";

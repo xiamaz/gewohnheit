@@ -29,17 +29,6 @@ struct EmotionStatsView: View {
         calendar.range(of: .day, in: .month, for: displayedMonth)?.count ?? 30
     }
 
-    private var leadingEmptySlots: Int {
-        let weekday = calendar.component(.weekday, from: displayedMonth)
-        return (weekday - calendar.firstWeekday + 7) % 7
-    }
-
-    private var weekdaySymbols: [String] {
-        let symbols = calendar.veryShortWeekdaySymbols
-        let first = calendar.firstWeekday - 1
-        return Array(symbols[first...]) + Array(symbols[..<first])
-    }
-
     private var monthEntries: [EmotionEntry] {
         allEntries
             .filter { entry in
@@ -186,25 +175,7 @@ struct EmotionStatsView: View {
                 }
             }
 
-            let columns = Array(repeating: GridItem(.flexible(), spacing: 6), count: 7)
-
-            LazyVGrid(columns: columns, spacing: 8) {
-                ForEach(Array(weekdaySymbols.enumerated()), id: \.offset) { _, symbol in
-                    Text(symbol)
-                        .font(.caption2.weight(.semibold))
-                        .foregroundStyle(.secondary)
-                        .frame(maxWidth: .infinity)
-                }
-
-                ForEach(0..<leadingEmptySlots, id: \.self) { _ in
-                    Color.clear
-                        .frame(height: 36)
-                }
-
-                ForEach(1...daysInMonth, id: \.self) { day in
-                    dayCell(for: day)
-                }
-            }
+            MonthGrid(month: displayedMonth, dayCell: dayCell(for:))
         }
         .padding(16)
         .background(

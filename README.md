@@ -12,6 +12,15 @@
 </p>
 <p align="center"><sub>Today · Habit statistics · Emotion trends — simulator screenshots with fictional entries</sub></p>
 
+<details>
+<summary>Compare dark mode</summary>
+<p align="center">
+  <img src="docs/screenshots/today-dark.png" width="32%" alt="Today in dark mode with honey-colored checkmarks">
+  <img src="docs/screenshots/habit-dark.png" width="32%" alt="Habit calendar and ratings chart in dark mode">
+  <img src="docs/screenshots/emotions-dark.png" width="32%" alt="Emotion calendar and trend in dark mode">
+</p>
+</details>
+
 ## A daily check-in
 
 A morning walk might feel enjoyable but effortless. Finishing a difficult task might feel exactly the opposite. Gewohnheit lets you record those two experiences separately: **pleasure** (how much you enjoyed it) and **mastery** (your sense of accomplishment), each on a 1–5 scale.
