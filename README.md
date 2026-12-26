@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="cbthabits/Assets.xcassets/AppIcon.appiconset/AppIcon-Light.png" width="88" alt="Gewohnheit icon">
+  <img src="cbthabits/Assets.xcassets/AppIcon.appiconset/Gewohnheit.png" width="88" alt="Gewohnheit icon">
 </p>
 
 <h1 align="center">Gewohnheit - Mindful Habits</h1>
