@@ -240,7 +240,7 @@ enum DataExporter {
             text = renderMarkdown(document)
         }
 
-        let filename = "cbthabits-export-\(DayKey.today).\(format.fileExtension)"
+        let filename = "gewohnheit-export-\(DayKey.today).\(format.fileExtension)"
         return ExportPayload(
             text: text,
             filename: filename,
@@ -269,7 +269,7 @@ enum DataExporter {
 
     private static func renderMarkdown(_ document: ExportDocument) -> String {
         var lines: [String] = []
-        lines.append("# CBT Habits Export")
+        lines.append("# Gewohnheit - Mindful Habits Export")
         lines.append("- Exported: \(document.exportedAt)")
         lines.append("- Range: \(document.range)")
         lines.append("- Scales: Pleasure 1–5, Mastery 1–5, Emotion 1–5")

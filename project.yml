@@ -17,6 +17,7 @@ targets:
     info:
       path: cbthabits/Info.plist
       properties:
+        CFBundleDisplayName: Gewohnheit
         UILaunchScreen: {}
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
@@ -62,7 +63,7 @@ targets:
     info:
       path: cbthabitsWidget/Info.plist
       properties:
-        CFBundleDisplayName: CBT Habits
+        CFBundleDisplayName: Gewohnheit
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     entitlements:

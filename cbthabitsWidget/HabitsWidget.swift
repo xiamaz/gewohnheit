@@ -226,7 +226,7 @@ struct HabitsWidget: Widget {
         StaticConfiguration(kind: kind, provider: HabitsWidgetProvider()) { entry in
             HabitsWidgetEntryView(entry: entry)
         }
-        .configurationDisplayName("Daily Habits")
+        .configurationDisplayName("Gewohnheit - Daily Habits")
         .description("Quickly check off today's habits from your Home Screen.")
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
     }

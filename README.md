@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="cbthabits/Assets.xcassets/AppIcon.appiconset/AppIcon-Light.png" width="88" alt="CBT Habits icon">
+  <img src="cbthabits/Assets.xcassets/AppIcon.appiconset/AppIcon-Light.png" width="88" alt="Gewohnheit icon">
 </p>
 
-<h1 align="center">CBT Habits</h1>
+<h1 align="center">Gewohnheit - Mindful Habits</h1>
 <p align="center">A minimal iPhone habit tracker for noticing what you do and how it feels.</p>
 
 <p align="center">
@@ -14,7 +14,7 @@
 
 ## A daily check-in
 
-A morning walk might feel enjoyable but effortless. Finishing a difficult task might feel exactly the opposite. CBT Habits lets you record those two experiences separately: **pleasure** (how much you enjoyed it) and **mastery** (your sense of accomplishment), each on a 1–5 scale.
+A morning walk might feel enjoyable but effortless. Finishing a difficult task might feel exactly the opposite. Gewohnheit lets you record those two experiences separately: **pleasure** (how much you enjoyed it) and **mastery** (your sense of accomplishment), each on a 1–5 scale.
 
 1. Open **Configure Habits** using the sliders button. Add a habit, choose a reminder time, and decide whether to track ratings and notes. Turn both off for a simple checkbox.
 2. Check off a habit in the app or from a Home Screen widget. Tap the habit name to add a reflection later.
@@ -48,6 +48,8 @@ For a device build under your own Apple Developer account:
 - Regenerate with `xcodegen generate` and verify **Signing & Capabilities** in Xcode. Install [XcodeGen](https://github.com/yonaskolb/XcodeGen) with `brew install xcodegen` if needed.
 
 ## Project layout
+
+The app appears as **Gewohnheit** on the Home Screen. The Xcode targets, bundle IDs, shared storage, and widget links retain the original `cbthabits` name for compatibility.
 
 | Path | Responsibility |
 | --- | --- |
