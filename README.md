@@ -15,7 +15,7 @@
 <details>
 <summary>Compare dark mode</summary>
 <p align="center">
-  <img src="docs/screenshots/today-dark.png" width="32%" alt="Today in dark mode with sage checkmarks">
+  <img src="docs/screenshots/today-dark.png" width="32%" alt="Today in dark mode with periwinkle checkmarks">
   <img src="docs/screenshots/habit-dark.png" width="32%" alt="Habit calendar and ratings chart in dark mode">
   <img src="docs/screenshots/emotions-dark.png" width="32%" alt="Emotion calendar and trend in dark mode">
 </p>

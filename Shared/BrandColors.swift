@@ -3,10 +3,10 @@ import SwiftUI
 extension Color {
     static var pleasureColor: Color { Color("PleasureColor") }
     static var masteryColor: Color { Color("MasteryColor") }
-    static var checkedFill: Color { EmotionStyle(5).fill }
+    static var checkedFill: Color { Color(red: 0.53, green: 0.64, blue: 0.96).opacity(0.35) }
 }
 
-/// Blush, dusty rose, oat, mint and sage. Translucent fills let the system
+/// Lavender through blue-gray to sea glass. Translucent fills let the system
 /// surface set the brightness, so labels can use the native foreground color.
 struct EmotionStyle {
     let fill: Color
@@ -15,11 +15,11 @@ struct EmotionStyle {
     init(_ rating: Int) {
         let tint: Color
         switch rating {
-        case 1: tint = Color(red: 0.85, green: 0.55, blue: 0.62)
-        case 2: tint = Color(red: 0.91, green: 0.69, blue: 0.67)
-        case 3: tint = Color(red: 0.86, green: 0.79, blue: 0.67)
-        case 4: tint = Color(red: 0.69, green: 0.82, blue: 0.75)
-        default: tint = Color(red: 0.45, green: 0.69, blue: 0.61)
+        case 1: tint = Color(red: 0.66, green: 0.53, blue: 0.91)
+        case 2: tint = Color(red: 0.72, green: 0.69, blue: 0.95)
+        case 3: tint = Color(red: 0.74, green: 0.79, blue: 0.89)
+        case 4: tint = Color(red: 0.55, green: 0.80, blue: 0.94)
+        default: tint = Color(red: 0.36, green: 0.77, blue: 0.79)
         }
         fill = tint.opacity(0.48)
     }
