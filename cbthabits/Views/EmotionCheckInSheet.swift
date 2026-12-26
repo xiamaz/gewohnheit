@@ -43,9 +43,10 @@ struct EmotionCheckInSheet: View {
                                         .frame(width: 34, height: 34)
                                         .background(
                                             Circle()
-                                                .fill(isSelected ? EmotionStyle.color(for: value) : Color.secondary.opacity(0.14))
+                                                .fill(isSelected ? EmotionStyle(value).fill : Color.secondary.opacity(0.14))
                                         )
-                                        .foregroundStyle(isSelected ? .white : .primary)
+                                        .overlay(Circle().strokeBorder(isSelected ? Color.primary.opacity(0.55) : .clear, lineWidth: 1.5))
+                                        .foregroundStyle(.primary)
                                 }
                                 .buttonStyle(.plain)
                                 .accessibilityLabel("Emotion \(value) out of 5")

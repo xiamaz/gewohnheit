@@ -120,9 +120,10 @@ private struct RatingRow: View {
                             .frame(width: 32, height: 32)
                             .background(
                                 Circle()
-                                    .fill(isSelected ? Color.accentColor : Color.secondary.opacity(0.14))
+                                    .fill(isSelected ? Color.checkedFill : Color.secondary.opacity(0.10))
                             )
-                            .foregroundStyle(isSelected ? Color(.systemBackground) : Color.primary)
+                            .overlay(Circle().strokeBorder(isSelected ? Color.accentColor : .clear, lineWidth: 1.5))
+                            .foregroundStyle(.primary)
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("\(title) \(value) out of 5")

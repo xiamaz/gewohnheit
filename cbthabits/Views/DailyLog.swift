@@ -80,9 +80,9 @@ struct DailyLog: View {
                     HStack(spacing: 12) {
                         Text("\(entry.rating)")
                             .font(.subheadline.weight(.bold).monospacedDigit())
-                            .foregroundStyle(.white)
+                            .foregroundStyle(EmotionStyle(entry.rating).ink)
                             .frame(width: 28, height: 28)
-                            .background(Circle().fill(EmotionStyle.color(for: entry.rating)))
+                            .background(Circle().fill(EmotionStyle(entry.rating).fill))
                         Text(entry.hasNote ? entry.note : "No note")
                             .foregroundStyle(entry.hasNote ? .primary : .secondary)
                             .lineLimit(2)
@@ -135,7 +135,8 @@ private struct HabitRow: View {
             Button(action: onToggle) {
                 Image(systemName: completed ? "checkmark.circle.fill" : "circle")
                     .font(.title2)
-                    .foregroundStyle(completed ? Color.accentColor : Color.secondary.opacity(0.6))
+                    .symbolRenderingMode(.palette)
+                    .foregroundStyle(completed ? Color.accentColor : Color.secondary.opacity(0.6), Color.checkedFill)
                     .contentTransition(.symbolEffect(.replace))
             }
             .accessibilityLabel(habit.isEmotionTracker ? "Log emotion" : "\(completed ? "Uncheck" : "Check") \(habit.name)")
@@ -175,7 +176,7 @@ private struct HabitRow: View {
         if habit.isEmotionTracker, let first = emotions.first {
             let average = Double(emotions.reduce(0) { $0 + $1.rating }) / Double(emotions.count)
             let label = emotions.count == 1 ? "\(first.rating)/5" : String(format: "%.1f · %d×", average, emotions.count)
-            badge(label, color: EmotionStyle.color(for: average))
+            badge(label, color: .accentColor)
         } else if let entry {
             if entry.hasRatings {
                 HStack(spacing: 6) {

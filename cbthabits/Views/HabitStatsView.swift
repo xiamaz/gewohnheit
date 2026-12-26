@@ -191,7 +191,7 @@ struct HabitStatsView: View {
                     .font(.headline)
                 Spacer()
                 HStack(spacing: 12) {
-                    LegendDot(color: .accentColor, label: "Checked")
+                    LegendDot(color: .checkedFill, label: "Checked")
                     LegendDot(color: Color.secondary.opacity(0.22), label: "Missed")
                 }
             }
@@ -239,7 +239,7 @@ struct HabitStatsView: View {
 
     private func dayBackground(isChecked: Bool, isFuture: Bool) -> Color {
         if isChecked {
-            return .accentColor
+            return .checkedFill
         }
         if isFuture {
             return .clear
@@ -249,7 +249,7 @@ struct HabitStatsView: View {
 
     private func dayForeground(isChecked: Bool, isFuture: Bool) -> Color {
         if isChecked {
-            return Color(.systemBackground)
+            return .primary
         }
         if isFuture {
             return Color(.tertiaryLabel)

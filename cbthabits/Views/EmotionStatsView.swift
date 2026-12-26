@@ -147,7 +147,7 @@ struct EmotionStatsView: View {
                 title: "Average",
                 value: monthlyAverage.map { String(format: "%.1f", $0) } ?? "—",
                 subtitle: "scale 1–5",
-                tint: monthlyAverage.map { EmotionStyle.color(for: $0) } ?? .secondary
+                tint: monthlyAverage == nil ? .secondary : .accentColor
             )
         }
     }
@@ -166,7 +166,7 @@ struct EmotionStatsView: View {
                         .foregroundStyle(.secondary)
                     ForEach(1...5, id: \.self) { level in
                         Circle()
-                            .fill(EmotionStyle.color(for: level))
+                            .fill(EmotionStyle(level).fill)
                             .frame(width: 8, height: 8)
                     }
                     Text("5")
@@ -211,7 +211,7 @@ struct EmotionStatsView: View {
 
     private func dayBackground(average: Double?, isFuture: Bool) -> Color {
         if let average {
-            return EmotionStyle.color(for: average)
+            return EmotionStyle(average).fill
         }
         if isFuture {
             return .clear
@@ -220,8 +220,8 @@ struct EmotionStatsView: View {
     }
 
     private func dayForeground(average: Double?, isFuture: Bool) -> Color {
-        if average != nil {
-            return .white
+        if let average {
+            return EmotionStyle(average).ink
         }
         if isFuture {
             return Color(.tertiaryLabel)
@@ -296,7 +296,7 @@ struct EmotionStatsView: View {
                             y: .value("Emotion", point.average)
                         )
                         .symbolSize(selectedDay == point.day ? 74 : 42)
-                        .foregroundStyle(EmotionStyle.color(for: point.average))
+                        .foregroundStyle(Color.accentColor)
                     }
                 }
                 .chartXScale(domain: 1...daysInMonth)
@@ -349,9 +349,9 @@ struct EmotionStatsView: View {
                     HStack(alignment: .top, spacing: 12) {
                         Text("\(entry.rating)")
                             .font(.subheadline.weight(.bold).monospacedDigit())
-                            .foregroundStyle(.white)
+                            .foregroundStyle(EmotionStyle(entry.rating).ink)
                             .frame(width: 28, height: 28)
-                            .background(Circle().fill(EmotionStyle.color(for: entry.rating)))
+                            .background(Circle().fill(EmotionStyle(entry.rating).fill))
 
                         VStack(alignment: .leading, spacing: 3) {
                             HStack {

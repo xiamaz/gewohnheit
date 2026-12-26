@@ -1,6 +1,5 @@
 import Foundation
 import SwiftData
-import SwiftUI
 
 @Model
 final class EmotionEntry {
@@ -30,22 +29,5 @@ final class EmotionEntry {
 
     var formattedTime: String {
         recordedAt.formatted(date: .omitted, time: .shortened)
-    }
-}
-
-enum EmotionStyle {
-    static func color(for rating: Int) -> Color {
-        switch rating {
-        case 1: return .red
-        case 2: return .orange
-        case 3: return .yellow
-        case 4: return .teal
-        case 5: return .green
-        default: return .accentColor
-        }
-    }
-
-    static func color(for average: Double) -> Color {
-        color(for: Int(average.rounded()))
     }
 }
